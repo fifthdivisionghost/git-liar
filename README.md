@@ -2,6 +2,10 @@
 
 Find the commits in your repo that lied about being small.
 
+![The commit said "Initialize README". It changed 1,129,328 lines in 7,899 files. Only 67 lines were the README.](assets/initialize-readme.png)
+
+*A real commit. Someone forgot to ignore `node_modules`.*
+
 ```text
 $ git liar
 
