@@ -1,0 +1,31 @@
+{
+  "name": "git-liar",
+  "version": "0.1.0",
+  "description": "Find the commits in your repo that lied about being small.",
+  "type": "module",
+  "bin": {
+    "git-liar": "bin/git-liar.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "cli",
+    "history",
+    "fun"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fifthdivisionghost/git-liar.git"
+  }
+}
