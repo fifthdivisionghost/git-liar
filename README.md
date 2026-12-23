@@ -9,18 +9,14 @@ Find the commits in your repo that lied about being small.
 ```text
 $ git liar
 
-  1. "minor cleanup"
-     214 files, +9,481 −7,022  413× bigger than claimed
-     3f9c2a1b · Friday 14 Mar 2025, 18:52 Reverted 3 days later.
+  1. "Initialize README"
+     7,899 files, +1,129,328 −0  Only 67 lines were the README
+     a30d643b · Wednesday 2 Sep 2026, 22:10
 
-  2. "fix typo"
-     38 files, +1,204 −310  151× bigger than claimed
-     a81d04ce · Tuesday 2 Sep 2025, 09:14
-
-  212 commits claimed to be small. 31 lied. Honesty: 85%
+  1 commit claimed to be small. 1 lied. Honesty: 0%
 ```
 
-*Example output.*
+*The real output for that same repo.*
 
 It needs Node.js 20 or newer and git. There is nothing to configure, and it only reads your history: no network, no AI, no changes to your repo.
 
