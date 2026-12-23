@@ -12,6 +12,10 @@ const FOLDERS = /(?:^|\/)(?:node_modules|bower_components|vendor|vendored|third[
 
 const NAMES = /(?:\.min\.(?:js|css)|\.bundle\.js|\.map|\.snap|\.svg|\.csv|\.tsv|\.po|\.pot|\.mo|\.ipynb|\.pbxproj|\.pb\.go|_pb2\.py|\.g\.dart|\.designer\.cs|\.generated\.\w+|\.gen\.\w+)$/i;
 
+export const isReadme = (path) => /(?:^|\/)readme[^/]*$/i.test(path) && !isDependency(path);
+
+export const isDependency = (path) => /(?:^|\/)node_modules\//.test(path);
+
 export function isIgnored(path) {
   const name = path.slice(path.lastIndexOf('/') + 1).toLowerCase();
   return LOCKFILES.has(name) || FOLDERS.test(path) || NAMES.test(path);

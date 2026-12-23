@@ -17,6 +17,9 @@ const TYPO = /^(?:(?:fix(?:e[sd]|ing)?|correct(?:s|ed)?)\s+)?(?:(?:a|an|the|some
 // Another verb means the message admits to doing something else as well.
 const OTHER_WORK = /\b(?:add(?:s|ed|ing)?|implement(?:s|ed)?|introduc(?:e[sd]?|ing)|rewr(?:ite|ote|itten)|replac(?:e[sd]?|ing)|remov(?:e[sd]?|ing)|delet(?:e[sd]?|ing)|migrat(?:e[sd]?|ing)|mov(?:e[sd]?|ing)|renam(?:e[sd]?|ing)|import(?:s|ed)?|merg(?:e[sd]?|ing)|convert(?:s|ed)?|support(?:s|ed)?|upgrad(?:e[sd]?|ing)|bump(?:s|ed)?|releas(?:e[sd]?|ing)|reformat(?:s|ted)?|regenerat(?:e[sd]?|ing)|creat(?:e[sd]?|ing)|port(?:s|ed)?|split|extract(?:s|ed)?)\b/i;
 
+// "Update README", "Add README.md", "Initialize README with install steps"
+const README = /^(?:(?:initiali[sz]e|init|initial|add(?:ed)?|creat(?:e|ed)|updat(?:e|ed)|edit(?:ed)?|fix(?:ed)?|improv(?:e|ed)|tweak(?:ed)?|chang(?:e|ed)|modif(?:y|ied)|writ(?:e|ten)|wrote)\s+)?(?:(?:the|a|an|my|new|basic|initial|main|project|root)\s+){0,3}readme(?:\.\w+)?(?:\s+file)?(?=[.!]?$|\s+(?:with|for|about)\b(?!.*(?:\band\b|[,&+])))/i;
+
 const PREFIX = /^(?:\[[^\]]+\]\s*|[\w./-]+(?:\([^)]*\))?!?:\s+)+/;
 const SKIP = /^(?:revert\b|merge\b|reapply\b|squash!|fixup!|amend!)/i;
 
@@ -36,6 +39,8 @@ export function findClaim(subject) {
     if (!match) continue;
     return leads(text, match.index) && !admitsMore(text, match[0]) ? { claim, allowance } : null;
   }
+  const readme = README.exec(text);
+  if (readme && !admitsMore(text, readme[0])) return { claim: 'readme', allowance: 40 };
   return null;
 }
 

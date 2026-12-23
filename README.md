@@ -58,10 +58,10 @@ Very. Results from 23 December 2026:
 
 | Project | Claimed to be small | Lied | Honesty |
 | --- | --- | --- | --- |
-| [vuejs/core](https://github.com/vuejs/core) | 137 | 0 | 100% |
-| [expressjs/express](https://github.com/expressjs/express) | 89 | 0 | 100% |
-| [jquery/jquery](https://github.com/jquery/jquery) | 96 | 0 | 100% |
-| [lodash/lodash](https://github.com/lodash/lodash) | 267 | 1 | 99% |
+| [vuejs/core](https://github.com/vuejs/core) | 152 | 0 | 100% |
+| [expressjs/express](https://github.com/expressjs/express) | 101 | 0 | 100% |
+| [jquery/jquery](https://github.com/jquery/jquery) | 101 | 0 | 100% |
+| [lodash/lodash](https://github.com/lodash/lodash) | 275 | 1 | 99% |
 
 Can your repo beat them?
 
@@ -76,8 +76,11 @@ A commit is a suspect when its message claims to be small: "typo", "minor fix", 
 | nit | 20 |
 | oops | 30 |
 | minor, small, quick, simple | 40 |
+| only the README, such as "Update README" | 40 outside the README |
 
 It becomes a lie at 4 times that size and at least 100 lines.
+
+A README claim is the one case where `node_modules` counts, because committing it by accident is the best lie of all.
 
 To keep the accusations fair, these don't count:
 

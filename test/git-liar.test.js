@@ -44,6 +44,8 @@ before(() => {
   commit('fix typos', { 'sweep.md': lines(200, 'the') });
   commit(`minor change\n\n${'This rewrites the parser because the old one was slow. '.repeat(5)}`, { 'd.js': lines(900, 'd') });
   commit('minor tweak', { 'a.js': lines(700, 'a').replace(/^/gm, '    ').trimEnd() + '\n' });
+  commit('Initialize README', { 'README.md': lines(7), 'node_modules/dep/index.js': lines(1000), 'node_modules/dep/README.md': lines(50), 'yarn.lock': lines(9) });
+  commit('Update README', { 'README.md': lines(9), 'dist/bundle.js': lines(900), 'docs/index.html': lines(900), 'package.json': '{}\n' });
   mkdirSync(join(repo, 'lib'));
   renameSync(join(repo, 'move me.js'), join(repo, 'lib/moved.js'));
   commit('tiny fix');
@@ -52,10 +54,13 @@ after(() => rmSync(repo, { recursive: true, force: true }));
 
 test('ranks the real lies and clears the honest commits', () => {
   const result = JSON.parse(run('--json'));
-  assert.deepEqual(result.lies.map((lie) => lie.subject), ['fix typo', 'minor cleanup']);
-  assert.equal(result.total, 9);
+  assert.deepEqual(result.lies.map((lie) => lie.subject), ['fix typo', 'Initialize README', 'minor cleanup']);
+  assert.equal(result.total, 11);
   assert.equal(result.lies[0].added, 500);
-  assert.equal(result.lies[1].files, 2);
+  assert.equal(result.lies[2].files, 2);
+  const { files, added, readmeLines } = result.lies[1];
+  assert.deepEqual({ files, added, readmeLines }, { files: 4, added: 1066, readmeLines: 7 });
+  assert.match(run(), /Only 7 lines were the README/);
   assert.ok(result.lies[0].revertedOn);
 });
 
@@ -97,7 +102,7 @@ test('spots claims of smallness', () => {
   const claims = {
     'fix typo': 'typo', 'Typo': 'typo', 'docs: fix a small typo in README': 'typo', 'Fixed some typos': 'typo',
     'minor fixes': 'minor', 'Some more quick fixes.': 'small', 'Fix `_.partialRight` doc typo. [ci skip]': 'typo', 'chore(ui): minor cleanup': 'minor', 'small CSS tweaks': 'small', 'Quick fix': 'small',
-    'trivial change': 'tiny', 'one-line fix': 'tiny', 'nits': 'nit', 'Fix style:test lint nits.': 'nit', 'Lint nits. [ci skip]': 'nit', 'oops': 'oops',
+    'trivial change': 'tiny', 'one-line fix': 'tiny', 'nits': 'nit', 'Initialize README': 'readme', 'docs: update README.md': 'readme', 'Update the README with install steps': 'readme', 'README': 'readme', 'Fix style:test lint nits.': 'nit', 'Lint nits. [ci skip]': 'nit', 'oops': 'oops',
   };
   for (const [subject, claim] of Object.entries(claims)) assert.equal(findClaim(subject)?.claim, claim, subject);
 });
@@ -105,7 +110,7 @@ test('spots claims of smallness', () => {
 test('does not accuse messages that claim nothing', () => {
   for (const subject of [
     'Add typo checker', 'Fix typo checker crash', 'Fix crash on small screens', 'Bump minor version', 'Add quicksort', 'Update quickstart',
-    'Fix typo and add new parser', 'Rewrite the scheduler, minor fixes', 'Revert "minor fix"', 'Fix layout', 'Fix bug #2773, jQuery.fn.is, and a small fix for winnow', 'Fixed #1727 plus two minor white space changes', 'Fix race condition and typo', 'Release 2.0 with minor fixes',
+    'Fix typo and add new parser', 'Rewrite the scheduler, minor fixes', 'Revert "minor fix"', 'Fix layout', 'Add README and parser', 'Add parser, update README', 'Update README for v2, new API', 'Move README', 'Add readme generator', 'Fix bug #2773, jQuery.fn.is, and a small fix for winnow', 'Fixed #1727 plus two minor white space changes', 'Fix race condition and typo', 'Release 2.0 with minor fixes',
   ]) assert.equal(findClaim(subject), null, subject);
 });
 

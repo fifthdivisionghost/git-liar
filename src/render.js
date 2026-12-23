@@ -25,6 +25,12 @@ function reverted(lie) {
   return days < 1 ? 'Reverted the same day.' : `Reverted ${plural(days, 'day')} later.`;
 }
 
+// What makes the size absurd, given what the message claimed.
+function punchline(lie) {
+  if (lie.readmeLines === undefined) return `${count(lie.timesBigger)}× bigger than claimed`;
+  return lie.readmeLines ? `Only ${plural(lie.readmeLines, 'line')} ${lie.readmeLines === 1 ? 'was' : 'were'} the README` : 'None of it was the README';
+}
+
 function verdict({ claims, lies, honesty }) {
   return `${plural(claims, 'commit')} claimed to be small. ${count(lies.length)} lied. Honesty: ${honesty}%`;
 }
@@ -50,7 +56,7 @@ export function renderText(result, { limit, names, color }) {
 
   result.lies.slice(0, limit).forEach((lie, i) => {
     out.push(`  ${bold(`${i + 1}.`)} ${bold(`"${shorten(lie.subject, 70)}"`)}`);
-    out.push(`     ${plural(lie.files, 'file')}, ${green(`+${count(lie.added)}`)} ${red(`−${count(lie.deleted)}`)}  ${yellow(`${count(lie.timesBigger)}× bigger than claimed`)}`);
+    out.push(`     ${plural(lie.files, 'file')}, ${green(`+${count(lie.added)}`)} ${red(`−${count(lie.deleted)}`)}  ${yellow(punchline(lie))}`);
     const facts = [lie.hash.slice(0, 8), when(lie.date)];
     if (names) facts.push(clean(lie.author));
     out.push(`     ${dim(facts.join(' · '))}${lie.revertedOn ? red(` ${reverted(lie)}`) : ''}`, '');
@@ -77,7 +83,7 @@ export function renderCard(result, { repoName, names }) {
   <text x="80" y="186" font-size="${size}" font-weight="700" fill="#1d1a14">“${escape(title)}”</text>
   <text x="80" y="270" font-size="26" fill="#6b6455">It changed</text>
   <text x="80" y="356" font-size="72" font-weight="700" fill="#c8321f">${count(lie.added + lie.deleted)} lines</text>
-  <text x="80" y="408" font-size="28" fill="#1d1a14">in ${plural(lie.files, 'file')}. That is ${count(lie.timesBigger)}× bigger than claimed.</text>
+  <text x="80" y="408" font-size="28" fill="#1d1a14">in ${plural(lie.files, 'file')}. ${lie.readmeLines === undefined ? 'That is ' : ''}${punchline(lie)}.</text>
   <text x="80" y="580" font-size="22" fill="#6b6455">${escape(facts.join(' · '))}</text>
   <text x="1120" y="580" font-size="22" font-weight="700" text-anchor="end" fill="#1d1a14">git-liar</text>
 </svg>
